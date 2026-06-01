@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WFマンスリーキックオフ ― みんなからの声</title>
+<style>
+  :root{
+    --bg1:#fef6ff;
+    --bg2:#eef4ff;
+    --ink:#2b2540;
+    --accent:#ff7eb6;
+    --accent2:#7cc4ff;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic",sans-serif;
+    color:var(--ink);
+    background:linear-gradient(160deg,var(--bg1),var(--bg2));
+    overflow-x:hidden;
+    line-height:1.8;
+  }
+
+  /* ---- Hero ---- */
+  .hero{
+    min-height:100vh;
+    display:flex;flex-direction:column;
+    align-items:center;justify-content:center;
+    text-align:center;
+    padding:40px 20px;
+    position:relative;
+  }
+  .hero .eyebrow{
+    font-size:clamp(13px,3vw,16px);
+    letter-spacing:.3em;
+    color:#9a8fb5;
+    margin-bottom:18px;
+  }
+  .hero h1{
+    font-size:clamp(30px,8vw,72px);
+    font-weight:800;
+    letter-spacing:.02em;
+    background:linear-gradient(90deg,var(--accent),var(--accent2));
+    -webkit-background-clip:text;background-clip:text;
+    -webkit-text-fill-color:transparent;
+    margin-bottom:20px;
+  }
+  .hero p{
+    font-size:clamp(15px,4vw,20px);
+    color:#5f567a;
+    max-width:640px;
+  }
+  .scroll-hint{
+    position:absolute;bottom:34px;left:50%;transform:translateX(-50%);
+    color:#b3a9c9;font-size:13px;letter-spacing:.2em;
+    animation:bob 1.8s ease-in-out infinite;
+  }
+  @keyframes bob{0%,100%{transform:translate(-50%,0);}50%{transform:translate(-50%,10px);}}
+
+  /* floating background blobs */
+  .blob{position:fixed;border-radius:50%;filter:blur(40px);opacity:.30;z-index:-1;}
+  .blob.a{width:320px;height:320px;background:#ffc9e3;top:-60px;left:-60px;}
+  .blob.b{width:360px;height:360px;background:#c9e3ff;bottom:-80px;right:-80px;}
+
+  /* ---- Presenter section ---- */
+  .person{
+    max-width:780px;
+    margin:0 auto;
+    padding:70px 22px 30px;
+  }
+  .person-head{
+    text-align:center;
+    margin-bottom:46px;
+    opacity:0;transform:translateY(30px);
+    transition:opacity .6s ease,transform .6s ease;
+  }
+  .person-head.show{opacity:1;transform:translateY(0);}
+  .person-head .num{
+    display:inline-block;
+    font-size:13px;font-weight:700;letter-spacing:.2em;
+    color:#fff;background:linear-gradient(90deg,var(--accent),var(--accent2));
+    padding:5px 16px;border-radius:999px;margin-bottom:14px;
+  }
+  .person-head h2{
+    font-size:clamp(26px,7vw,46px);font-weight:800;
+  }
+  .person-head .role{color:#8a7fa6;font-size:14px;margin-top:6px;}
+
+  .bubble{
+    position:relative;
+    max-width:80%;
+    margin:34px 0;
+    padding:18px 22px;
+    border-radius:26px;
+    background:#fff;
+    box-shadow:0 12px 30px rgba(120,90,160,.16);
+    opacity:0;
+    transform:translateY(40px) scale(.7);
+    transition:transform .7s cubic-bezier(.2,1.3,.4,1),opacity .6s ease;
+  }
+  .bubble.show{opacity:1;transform:translateY(0) scale(1);}
+  .bubble .who{
+    font-size:13px;font-weight:700;color:var(--accent);
+    margin-bottom:6px;letter-spacing:.04em;
+  }
+  .bubble .text{font-size:clamp(14px,3.8vw,16px);}
+
+  .bubble.left{margin-right:auto;border-bottom-left-radius:6px;}
+  .bubble.right{margin-left:auto;border-bottom-right-radius:6px;}
+  .bubble.right .who{color:var(--accent2);}
+  .bubble.left::after{
+    content:"";position:absolute;left:-10px;bottom:14px;
+    border-width:10px 14px 10px 0;border-style:solid;
+    border-color:transparent #fff transparent transparent;
+    filter:drop-shadow(-4px 4px 6px rgba(120,90,160,.08));
+  }
+  .bubble.right::after{
+    content:"";position:absolute;right:-10px;bottom:14px;
+    border-width:10px 0 10px 14px;border-style:solid;
+    border-color:transparent transparent transparent #fff;
+    filter:drop-shadow(4px 4px 6px rgba(120,90,160,.08));
+  }
+  .bubble .puff{position:absolute;border-radius:50%;background:#fff;box-shadow:0 6px 14px rgba(120,90,160,.12);}
+  .bubble.left .puff.p1{width:16px;height:16px;left:6px;bottom:-14px;}
+  .bubble.left .puff.p2{width:9px;height:9px;left:-2px;bottom:-26px;}
+  .bubble.right .puff.p1{width:16px;height:16px;right:6px;bottom:-14px;}
+  .bubble.right .puff.p2{width:9px;height:9px;right:-2px;bottom:-26px;}
+
+  .divider{height:1px;max-width:520px;margin:50px auto 0;
+    background:linear-gradient(90deg,transparent,#d8cfe8,transparent);}
+
+  /* ---- Outro ---- */
+  .outro{text-align:center;padding:90px 22px 140px;}
+  .outro h2{
+    font-size:clamp(24px,6vw,42px);font-weight:800;
+    background:linear-gradient(90deg,var(--accent2),var(--accent));
+    -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+    margin-bottom:18px;
+  }
+  .outro p{color:#5f567a;font-size:clamp(15px,4vw,18px);max-width:560px;margin:0 auto;}
+  .heart{font-size:40px;animation:beat 1.4s ease-in-out infinite;display:inline-block;margin-top:24px;}
+  @keyframes beat{0%,100%{transform:scale(1);}30%{transform:scale(1.25);}}
+</style>
+</head>
+<body>
+  <div class="blob a"></div>
+  <div class="blob b"></div>
+
+  <header class="hero">
+    <div class="eyebrow">WF MONTHLY KICKOFF ・ 2026.06.01</div>
+    <h1>みんなからの声</h1>
+    <p>マンスリーキックオフで、それぞれの発表者に届いたコメントを集めました。スクロールして、もこもこ広がる声をどうぞ。</p>
+    <div class="scroll-hint">▽ SCROLL ▽</div>
+  </header>
+
+  <main id="app"></main>
+
+  <section class="outro">
+    <h2>Fake it till you make it!</h2>
+    <p>一人ひとりのWillが、イキイキ働く人を増やす。次のキックオフでも、また会いましょう。</p>
+    <div class="heart">💗</div>
+  </section>
+
+<script>
+  const people = [
+    {
+      name:"和田（わだちゃん）",
+      role:"発表者 01",
+      comments:[
+        ["成瀬 拓也","誰に会うべきかのペルソナを言語化して、みんなに言いまくると引き寄せるはず。"],
+        ["青木","この6,7月で是非売上を作っていくという結果にもつなげていきたい！和田の挑戦を応援してます！そしてサポートできることはしていきます！"],
+        ["KEI / 水谷","和田ちゃんの元気なエネルギーは多くの人を勇気づけると思います！！和田ちゃんだからこそのメッセージが多くの人に届くように、私も必要な人に届けられるようにがんばります🎵"],
+        ["坂本 拓磨","人生のテーマが明確なのがすごい。"],
+        ["太田 祈心","自分自身怪我の多い人生だったので、共感できるところがあるとともに、そこまで繋げて考えられるのがすごいなと思いました。"]
+      ]
+    },
+    {
+      name:"KEI / 水谷（ちゃんけー）",
+      role:"発表者 02",
+      comments:[
+        ["青木","漫画いいなー！恵まれているからこそ幸福度が落ちるというのもあるだろうなー。恵まれているし、幸福だしって心から思える人たちの世界をつくる挑戦はワクワクしますな！"],
+        ["成瀬 拓也","やっぱり発信をしていかないとだねー。（→ 発信強化月間にします🔥）"],
+        ["坂本 拓磨","前向きな精神が羨ましいずら。キラキラしてみえるずら、、"],
+        ["和田","画面で見ながらも、ちゃんけーの想いがストレートに伝わってきました！「ロンドン生まれ・東京育ち」、インパクトに残りました！"],
+        ["太田 祈心","最終的なゴールが大きいからこそ、そこに向き合って行動できるのがすごいことだなと思いました。"],
+        ["二見 優輝","新しいテクニックを入れていけるのがすごいです。"]
+      ]
+    },
+    {
+      name:"二見 優輝（たーみん）",
+      role:"発表者 03",
+      comments:[
+        ["成瀬 拓也","「結果を出す」「売上をつくる」を“いつまでに何を達成するか”の具体目標にして計画に落とし込む。そして実践をやり切る！「目標なき計画は失敗を計画している」。"],
+        ["谷出 正直","目標設定はSMARTで考えるといい ― Specific／Measurable／Achievable／Related／Time-bound。"],
+        ["青木","根底にある“Will”は大切にしつつ、今いる環境でやるべき・やれることにフォーカスしてトコトンやる。目の前のことに真剣に取り組めば道は自ずと開ける！"],
+        ["太田 祈心","競技生活もそれなりに見ているので、大きいWillを聞いたときに納得感がありました。"],
+        ["和田","入社後のインプット・経験をSNS発信で“魅せ方”を考える癖がついたはず。たーみんの数字にこだわる発信、これからも楽しみにしている！！"],
+        ["KEI / 水谷","たーみんのAIをつかって実現する力（学業も走るにおいても！）とても尊敬します。Willをどんどん社会に広げていってほしい！"]
+      ]
+    },
+    {
+      name:"太田 祈心（きしん）",
+      role:"発表者 04",
+      comments:[
+        ["青木","本当になんでも75点とれるとしたら相当強い。目の前に現れたものは好き嫌いせずガンガン取り組んで75点領域を広げていってほしい。まずは、目指せAIマスター！！"],
+        ["成瀬 拓也","なぜそれが「AIリブートアカデミーの集客」になるのか。“いつ・何人”集客するのかを語らないと趣味になってしまう。逆にそれがあると、足りていない自分の課題に気づける。"],
+        ["谷出 正直","インプットはアウトプットをイメージして取り組むといいよ。そうしないともったいない。"],
+        ["二見 優輝","新奇な状況では30点を出すこともある。向いてないで片づけず、地道に努力してみる経験が、さらにきしんを強くすると思っている。"],
+        ["KEI / 水谷","「7割はできる」というのを学生の時点で自覚しているのがすごい。目指せ歩く百科事典ですね！！"],
+        ["和田","困ったら聞ける存在がいることはものすごく大きい。困ったときに太田くんが思い出すアプローチが気になりました！"]
+      ]
+    },
+    {
+      name:"坂本 拓磨（さかもっちゃん）",
+      role:"発表者 05",
+      comments:[
+        ["青木","AIに触れまくって、この先の時代のことを考えて、さかもっちゃんのように迷う人は世の中に結構いそう。今後そういう人は増えていく気もするなー。"],
+        ["成瀬 拓也","今は仲間のことだけを考えてやるのが良い。Willは“自分がしたいこと”ではなく“相手にこうなって欲しい”。自分のDOにフォーカスしない方が良い。仲間を見て ― みんなが必要としていることがそこにある。"],
+        ["二見 優輝","エンジニアとしてはもちろんAIの知識もあるので、誰も使ったことの無い使い方ができるのかなとこっそり期待しています。"],
+        ["谷出 正直","今の悩みは、今後AIを学んだ人にも共通すると思う。悩んでいいんじゃないかな。仲間とできることからやっていきましょ。"],
+        ["KEI / 水谷","いつも“今の自分が考えていることを素直に出す”ができていて尊敬します。自分の感覚に嘘をつかない、を私もやっていこうと思いました。"],
+        ["太田 祈心","哲学を勉強している身としては、AIに担えない人間の役割・価値を考えていかないとなと思いました。"]
+      ]
+    },
+    {
+      name:"谷出 正直",
+      role:"発表者 06",
+      comments:[
+        ["青木","できないことができるようになる喜びってありますよね。AIはそれを加速させてくれる。谷出さんも是非AI活用しまくって喜びを感じまくってほしい！"],
+        ["成瀬 拓也","谷出さんがAIを使いこなすことで、ウィルフォワードがより加速できる。それはイキイキ働く人の支援が加速すること！あと健康大事っす、マラソン走れるくらい絞りましょう。"],
+        ["太田 祈心","大きい選択を何度もしているような人生だと思うので、その勇気を自分も持ちたいなと思いました。"],
+        ["KEI / 水谷","「イキイキと働く人が増える社会を作る」というWillが、わたしの「ココロオドル人を増やす！」と繋がるなあと感じました✨幼少期の経験が今につながっているんですね！"],
+        ["二見 優輝","ほぼ同じ道を歩んでいる身として、スポーツで身についた価値観をアップデートして社会に出ているなと。どう価値観を変えていけたのか、今度また詳しくお話聞きたいです。"],
+        ["和田","小学校の時の運動の話を聞いて、原体験を聞くと一気に親近感が出ました！"]
+      ]
+    },
+    {
+      name:"青木さん",
+      role:"発表者 07",
+      comments:[
+        ["KEI / 水谷","楽しさ（ココロオドル）だけではなく、やっぱり結果にしていくところが大事だと感じました。今後もお知恵を借りながら、WFだからできること、どんどんチャレンジしていきます！！"],
+        ["二見 優輝","かなりやっていることの幅が広くて、すごいなと思って見ています。AIリブートのあたりは、もう少し一緒に進めていく感じをみんなで作っていきたい！"],
+        ["和田","何かあったら青木さんがいる！という安心は半端なく、いつもありがとうございます！"],
+        ["太田 祈心","青木さんは様々な事業に広く関わっていらっしゃるので、学ばせていただきたいなと思いました！"],
+        ["KEI / 水谷","STワールド😳 前職のお客さんで、オフィスも面白い感じでした！"]
+      ]
+    }
+  ];
+
+  const app = document.getElementById('app');
+  people.forEach((p,i)=>{
+    const sec = document.createElement('section');
+    sec.className='person';
+    let html = `<div class="person-head"><span class="num">${p.role}</span><h2>${p.name}</h2></div>`;
+    p.comments.forEach((c,idx)=>{
+      const side = idx%2===0 ? 'left':'right';
+      html += `<div class="bubble ${side}"><span class="puff p1"></span><span class="puff p2"></span>`
+            + `<div class="who">${c[0]}</div><div class="text">${c[1]}</div></div>`;
+    });
+    if(i < people.length-1) html += `<div class="divider"></div>`;
+    sec.innerHTML = html;
+    app.appendChild(sec);
+  });
+
+  const obs = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){ e.target.classList.add('show'); obs.unobserve(e.target); }
+    });
+  },{threshold:0.2});
+  document.querySelectorAll('.bubble,.person-head').forEach(el=>obs.observe(el));
+</script>
+</body>
+</html>
